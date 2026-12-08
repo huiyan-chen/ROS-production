@@ -28,7 +28,7 @@ The gp2 starting configuration is:
 
 - R1: `gp2/gp2 f1/gp2 f1.csv`; R2: `gp2/gp2 f2/gp2 f2.csv`; R3: `gp2/gp2/gp2.csv`.
 - The files labelled SPE2 R1/R2/R3 are alternate copies, not additional repeats. Confirm input identities when running the pack.
-- Each experiment has Col-0 and spe2 under Water and Flagellin22; use its accompanying experiment script for the well mapping and time conversion.
+- Each experiment has Col-0 and spe2 under ddH₂Oand Flagellin22; use its accompanying experiment script for the well mapping and time conversion.
 - Compare 0-60 minutes: 31 measurements at two-minute intervals. Preserve R3's measurements beyond 60 minutes in the imported table, but exclude them explicitly from this summary window.
 - Default response: summed raw RLU, with a second display column divided by 1,000. This is a discrete sum, not time-integrated AUC.
 - Proposed aggregation: wells are within-repeat subsamples, averaged to one response per condition per biological repeat. Confirm that interpretation before inferential analysis; file names alone do not establish biological independence.
