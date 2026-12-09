@@ -40,3 +40,12 @@ vignettes/*.pdf
 
 # Local ROS analysis test outputs
 /gp2/gp2/output test/
+
+# Local ROS files excluded from version control
+/gp2/gp2/gp2 (SPE2 R3).csv
+/gp2/gp2/gp2 lineplot.R
+/gp2/gp2 d2/
+/gp2/gp2 f1/gp2 f1 (SPE2 R1).csv
+/gp2/gp2 f1/gp2 f1 lineplot.R
+/gp2/gp2 f2/gp2 f2 (SPE2 R2).csv
+/gp2/gp2 f2/gp2 f2 lineplot.R
