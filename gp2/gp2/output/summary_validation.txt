@@ -1,0 +1,8 @@
+PASS: 2928 input observations summarized into 244 groups
+PASS: 4 conditions; 61 time points; range 0 to 120 minutes
+PASS: nonmissing n per group ranges from 12 to 12
+PASS: duplicate keys absent; each well counted once per time; plates kept separate
+PASS: known mean/SD/SE, singleton, all-missing, and mixed-missing checks
+PASS: exported CSV and RDS reopened and matched to calculated summaries
+LIMITATION: descriptive well-level uncertainty; biological/technical replicate identities unavailable
+PASS: independent PowerShell verification matched n, mean, sample SD, and SE for all 244 groups; all seven import-stage files unchanged.

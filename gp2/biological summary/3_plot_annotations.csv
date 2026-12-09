@@ -1,0 +1,6 @@
+"annotation_type","term","group1","group2","F_statistic","df_num","df_den","p_value","p_adjusted","adjustment","label","xmin","xmax","y_position","model_status"
+"anova","genotype",,,0.120261299556631,1,6,0.740590155078754,,"none","Genotype: F(1, 6) = 0.12, p = 0.741",,,,"fitted_with_diagnostic_caution"
+"anova","elicitor",,,84.4958726434878,1,6,9.34377756214183e-05,,"none","Elicitor: F(1, 6) = 84.50, p < 0.001",,,,"fitted_with_diagnostic_caution"
+"anova","genotype:elicitor",,,0.144970387218047,1,6,0.716505033902438,,"none","Genotype x elicitor: F(1, 6) = 0.14, p = 0.717",,,,"fitted_with_diagnostic_caution"
+"posthoc",,"Col-0 + ddH₂O","spe2 + ddH₂O",,,6,,0.999994433825983,"tukey","Tukey p = 1.000",0.82,1.18,40.2319158333333,"fitted_with_diagnostic_caution"
+"posthoc",,"Col-0 + Flagellin22","spe2 + Flagellin22",,,6,,0.95259362181457,"tukey","Tukey p = 0.953",1.82,2.18,145.168415833333,"fitted_with_diagnostic_caution"

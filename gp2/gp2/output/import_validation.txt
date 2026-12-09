@@ -1,0 +1,8 @@
+PASS: 48 wells x 61 cycles = 2928 observations
+PASS: time range 0 to 120 minutes
+PASS: every RLU reconciled to its original well/cycle source cell
+PASS: unique plate/well/time keys and complete treatment mapping
+PASS: 0 missing values; zero invalid values; no exclusions
+PASS: CSV and RDS reopened; numeric values and R data frame preserved
+LIMITATION: biological/technical replicate identities are not recorded
+PASS: independent PowerShell check matched all 2928 source values, times, and treatment assignments; input SHA256 unchanged.

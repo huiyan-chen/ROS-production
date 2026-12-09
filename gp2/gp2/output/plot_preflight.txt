@@ -1,0 +1,10 @@
+﻿PASS: plotting input contains 244 rows, four conditions, and 61 time points from 0 to 120 min.
+PASS: each condition/time has n = 12 wells; SE agrees with SD / sqrt(n).
+PASS: import and summary outputs remain unchanged.
+PREPARED: plot_gp2.R uses ggplot2, ggpubr, true measurement times, named condition colours, and mean +/- SE.
+PENDING: ggplot2 and ggpubr are not installed; rendering has not executed.
+PENDING OUTPUTS: ros_timecourse.png, ros_timecourse.pdf, ros_timecourse.rds, plot_data.csv, plot_settings.R, plot_caption.txt.
+LIMITATION: uncertainty is descriptive across wells; biological replicate identities are unknown.
+
+UPDATE: user approved local dependency installation; ggplot2 4.0.5 and ggpubr 1.0.0 are installed in .r-library.
+UPDATE: all planned plot outputs were generated and verified. See plot_validation.txt for visual checks and the R shutdown limitation.

@@ -1,0 +1,13 @@
+list(stage = "1_import-ros-plate-data", skill = "skills/analyze-ros-timecourse/1_import-ros-plate-data.md", 
+    source_file = "C:/ROOT/src/ROS-production/gp2/gp2/gp2.csv", 
+    source_md5 = "5a24c094aa2f74eec870a74c2b73203b", metadata_source = "gp2/gp2/gp2 lineplot.R", 
+    metadata_md5 = "567a2b513a978acaeb33ff5561823ae4", metadata_basis = "A-D treatment mapping and time = cycle * 2 - 2 from gp2 lineplot.R", 
+    reader = "utils::read.csv; CSV; comma separator; decimal point; UTF-8", 
+    input_layout = "First row headers; first column well; remaining numbered columns cycles", 
+    na_strings = c("", "NA", "NaN"), sheet = NA_character_, plate_id = "gp2", 
+    interval_min = 2, first_time_min = 0, cycles = 1:61, time_range_min = c(0, 
+    120), n_wells = 48L, n_measurements = 2928L, n_missing = 0L, 
+    n_invalid = 0L, n_unmapped_wells = 0L, processing = "Raw RLU preserved; no averaging, correction, normalization, interpolation, or exclusion", 
+    replicate_metadata = "Biological and technical identities unavailable; retained as missing", 
+    original_well_preserved = TRUE, R_version = "R version 4.6.2 (2026-10-29 ucrt)", 
+    generated_at = "2026-12-08T15:18:11+0800")

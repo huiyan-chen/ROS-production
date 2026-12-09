@@ -1,7 +1,7 @@
 
 
 # define the working directory
-setwd("C:\\Users\\acer\\Desktop\\writing\\5. result\\home\\homozygous line")
+setwd("C:\\Users\\acer\\Desktop\\writing\\5_result\\home\\homozygous line")
 
 
 # read.table allows to specify the options of the file format

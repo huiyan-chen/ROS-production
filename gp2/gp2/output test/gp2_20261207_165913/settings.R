@@ -1,0 +1,11 @@
+list(input = "C:/ROOT/src/ROS-production/gp2/gp2/gp2.csv", input_md5 = "5a24c094aa2f74eec870a74c2b73203b", 
+    metadata_source = "gp2/gp2/gp2 lineplot.R: treatment mapping and time = cycle * 2 - 2", 
+    interval_min = 2, first_time_min = 0, analysis_window_min = c(0, 
+    120), n_wells = 48L, n_cycles = 61L, n_missing_measurements = 0L, 
+    replicate_unit = "well", biological_replicates = "Unknown; no biological inference or hypothesis tests", 
+    uncertainty = "SE = sample SD / sqrt(number of nonmissing wells); descriptive only", 
+    processing = "Raw RLU; no correction, normalization, smoothing, interpolation, or exclusions", 
+    auc = "Per-well trapezoidal AUC over full window; missing for incomplete curves", 
+    peak = "Maximum observed per well; earliest time for ties", 
+    companion_csv = "gp2 (SPE2 R3).csv is not pooled into this analysis", 
+    analysis_engine = "R version 4.6.2 (2026-10-29 ucrt)", generated_at = "2026-12-07T16:59:15+0800")

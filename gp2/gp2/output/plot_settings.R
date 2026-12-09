@@ -1,0 +1,15 @@
+list(stage = "3_plot-ros-timecourse", input = "C:/ROOT/src/ROS-production/output test 2/ros_summary.csv", 
+    input_md5 = "67b390ce952b2ba1c8847dd3dcf5841e", skill = "skills/analyze-ros-timecourse/3_plot-ros-timecourse.md", 
+    processing = "Raw RLU; no background correction or normalization", 
+    condition_order = c("Col-0 + ddH₂O", "Col-0 + Flagellin22", 
+    "spe2 + ddH₂O", "spe2 + Flagellin22"), colours = c(`Col-0 + ddH₂O` = "#009E73", 
+    `Col-0 + Flagellin22` = "#D55E00", `spe2 + ddH₂O` = "#0072B2", 
+    `spe2 + Flagellin22` = "#CC79A7"), replicate_unit = "well", 
+    uncertainty = "Mean +/- SE; descriptive across wells", n_per_condition = c(`Col-0 + ddH₂O` = "12", 
+    `Col-0 + Flagellin22` = "12", `spe2 + ddH₂O` = "12", `spe2 + Flagellin22` = "12"
+    ), time_unit = "min", response_unit = "RLU", time_range_min = c(0L, 
+    120L), dimensions_mm = c(width = 180, height = 120), png_dpi = 300, 
+    package_library = c("C:/ROOT/src/ROS-production/output test 2/.r-library", 
+    "C:/Program Files (x86)/R/R-4.6.2/library"), packages = c(ggplot2 = "4.0.5", 
+    ggpubr = "1.0.0"), R_version = "R version 4.6.2 (2026-10-29 ucrt)", 
+    generated_at = "2026-12-08T15:43:23+0800", runtime_note = "All render and validation steps completed before abnormal R shutdown. Loading ggplot2 alone reproduces native exit code -1073741569; base R alone exits normally. Cause unresolved; saved outputs independently verified.")

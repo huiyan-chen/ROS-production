@@ -1,3 +1,20 @@
+# Typeset the control name with a true subscript in plot labels.
+chemical_labels <- function(values) {
+  control <- paste0("ddH", "\u2082", "O")
+  as.expression(lapply(as.character(values), function(value) {
+    position <- regexpr(control, value, fixed = TRUE)[1L]
+    if (is.na(position) || position < 0L) return(value)
+    before <- substr(value, 1L, position - 1L)
+    after <- substring(value, position + nchar(control))
+    bquote(.(before) * plain(ddH)[2] * plain(O) * .(after))
+  }))
+}
+
+# Keep Unicode treatment labels intact when Windows starts R in an ASCII locale.
+if (.Platform$OS.type == "windows" && !isTRUE(l10n_info()[["UTF-8"]])) {
+  invisible(Sys.setlocale("LC_CTYPE", "English_United States.utf8"))
+}
+
 # Reproduce the gp2 ROS analysis using base R only.
 # Run from the repository root:
 # Rscript gp2/gp2/analyze_gp2.R [input.csv] [new-output-directory]
@@ -16,13 +33,13 @@ first_time_min <- 0
 mapping <- data.frame(
   group = c("A", "B", "C", "D"),
   genotype = c("Col-0", "Col-0", "spe2", "spe2"),
-  treatment = c("Water", "Flagellin22", "Water", "Flagellin22"),
-  label = c("Col-0 + Water", "Col-0 + Flagellin22", "spe2 + Water", "spe2 + Flagellin22")
+  treatment = c("ddH₂O", "Flagellin22", "ddH₂O", "Flagellin22"),
+  label = c("Col-0 + ddH₂O", "Col-0 + Flagellin22", "spe2 + ddH₂O", "spe2 + Flagellin22")
 )
 palette <- c("#237A57", "#C04432", "#3069A3", "#8B55A2")
 
 raw <- utils::read.csv(input, check.names = FALSE, stringsAsFactors = FALSE,
-                       na.strings = c("", "NA", "NaN"))
+                       na.strings = c("", "NA", "NaN"), fileEncoding = "UTF-8")
 if (!nrow(raw) || anyDuplicated(names(raw))) stop("Empty input or duplicate column names.")
 cycle_columns <- which(grepl("^[0-9]+$", names(raw)))
 id_columns <- setdiff(seq_along(raw), cycle_columns)
@@ -126,7 +143,7 @@ draw_summary <- function() {
     graphics::lines(d$time_min, d$mean_RLU, col = palette[i], lwd = 2)
   }
   counts <- vapply(mapping$group, function(g) sum(groups == g), integer(1))
-  graphics::legend("topright", paste0(mapping$label, " (", counts, " wells)"),
+  graphics::legend("topright", chemical_labels(paste0(mapping$label, " (", counts, " wells)")),
                    col = palette, lwd = 2, bty = "n", cex = 0.85)
   graphics::mtext("Mean +/- SE across wells; biological replicate identities unavailable",
                   side = 3, line = 0.5, cex = 0.8)
@@ -140,7 +157,7 @@ draw_individual <- function() {
   for (i in seq_len(nrow(mapping))) {
     selected <- which(groups == mapping$group[i])
     graphics::plot(range(times), shared_ylim, type = "n", xlab = "Time (min)",
-                   ylab = "Raw RLU", main = paste0(mapping$label[i], " | n = ", length(selected)),
+                   ylab = "Raw RLU", main = chemical_labels(paste0(mapping$label[i], " | n = ", length(selected))),
                    las = 1, bty = "l")
     graphics::grid(col = "#E7E9EC")
     for (j in selected) graphics::lines(times, values[j, ],
@@ -156,7 +173,7 @@ draw_individual <- function() {
 
 if (!dir.create(output, recursive = TRUE)) stop("Could not create output directory.")
 save_csv <- function(object, name) utils::write.csv(object, file.path(output, name),
-                                                  row.names = FALSE, na = "")
+                                                  row.names = FALSE, na = "", fileEncoding = "UTF-8")
 save_csv(sample_map, "sample_map.csv")
 save_csv(long, "processed_long.csv")
 save_csv(summary_table, "timepoint_summary.csv")
@@ -166,7 +183,7 @@ for (name in c("summary", "individual")) {
   figure_height <- if (name == "individual") 1500 else 1200
   grDevices::png(file.path(output, paste0(name, ".png")), width = 1800, height = figure_height, res = 180)
   tryCatch(draw(), finally = grDevices::dev.off())
-  grDevices::pdf(file.path(output, paste0(name, ".pdf")), width = 10, height = figure_height / 180)
+  grDevices::cairo_pdf(file.path(output, paste0(name, ".pdf")), width = 10, height = figure_height / 180)
   tryCatch(draw(), finally = grDevices::dev.off())
 }
 settings <- list(
@@ -192,7 +209,7 @@ if (length(script_arg)) {
 }
 
 # Reopen exported tables and check dimensions and sample/cycle preservation.
-reloaded <- utils::read.csv(file.path(output, "processed_long.csv"))
+reloaded <- utils::read.csv(file.path(output, "processed_long.csv"), fileEncoding = "UTF-8")
 stopifnot(nrow(reloaded) == length(values),
           length(unique(reloaded$well)) == nrow(raw),
           length(unique(reloaded$cycle)) == length(cycles),

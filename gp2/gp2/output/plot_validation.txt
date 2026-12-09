@@ -1,0 +1,14 @@
+PASS: 244 condition/time rows; 4 conditions
+PASS: time range 0 to 120 minutes
+PASS: n ranges from 12 to 12 wells
+PASS: unique keys, finite time values, numeric summaries, and SE = SD / sqrt(n)
+PASS: full condition labels, named colour mapping, and true measurement times retained
+LIMITATION: uncertainty is descriptive across wells; biological replicate identities unknown
+PASS: rendered line coordinates and SE bounds match all input summaries
+PASS: PNG, vector PDF, RDS, plot data, caption, code, and settings saved
+NOTE: inspect the saved PNG visually before declaring publication readiness
+PASS: saved PNG visually inspected; labels, legend, all condition lines, and SE bounds are visible without clipping.
+PASS: independent comparison matched all 244 plot-data rows and error bounds to ros_summary.csv.
+PASS: PNG reopened at 2125 x 1417 pixels and 300 dpi; vector PDF header/trailer valid; RDS reopened in the rendering script.
+PASS: all import and summary stage files unchanged.
+RUNTIME LIMITATION: all rendering and in-script validation completed, then the R process exited abnormally. A load-only ggplot2 test reproduced native exit code -1073741569; base R without ggplot2 exited normally. The cause is unresolved. Saved figure files and data passed verification.
