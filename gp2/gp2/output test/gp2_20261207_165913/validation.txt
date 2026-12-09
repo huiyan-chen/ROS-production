@@ -1,9 +1,0 @@
-PASS: 48 unique wells; 61 cycles; 2928 observations
-PASS: time range 0 to 120 minutes
-PASS: 0 missing measurements; no samples excluded
-PASS: known-integral, tied-peak, and incomplete-curve calculation checks
-PASS: exported long table reread and matched to input measurements
-PASS: all four plot files exist and are nonempty
-LIMITATION: SE describes wells; biological replicate identities unavailable
-PASS: independent PowerShell calculations matched all 48 AUCs and 244 means/SEs; final tables match verified tables exactly.
-PASS: PNG figures visually inspected; individual-panel layout corrected; axes, labels, curves, and error bars visible.
