@@ -17,10 +17,10 @@ This is an instruction-only pack with four stages. Read the relevant linked skil
 
 | Step | Skill | Result files |
 | --- | --- | --- |
-| 1 | [Extract ROS Biological Repeats](1.%20extract-ros-biological-repeats.md) | `ros_repeat_data.csv`, `repeat_map.csv` |
-| 2 | [Summarize ROS Biological Repeats](2.%20summarize-ros-biological-repeats.md) | `well_totals.csv`, `biological_responses.csv`, `biological_summary.csv` |
-| 3 | [Compare ROS Biological Repeats](3.%20compare-ros-biological-repeats.md) | `anova_results.csv`, `posthoc_results.csv`, `plot_annotations.csv` |
-| 4 | [Plot ROS Biological Summary](4.%20plot-ros-biological-summary.md) | `ros_biological_summary.pdf`, `plot_data.csv` |
+| 1 | [Extract ROS Biological Repeats](1_extract-ros-biological-repeats.md) | `1_ros_repeat_data.csv`, `1_repeat_map.csv` |
+| 2 | [Summarize ROS Biological Repeats](2_summarize-ros-biological-repeats.md) | `2_well_totals.csv`, `2_biological_responses.csv`, `2_biological_summary.csv` |
+| 3 | [Compare ROS Biological Repeats](3_compare-ros-biological-repeats.md) | `3_anova_results.csv`, `3_posthoc_results.csv`, `3_plot_annotations.csv` |
+| 4 | [Plot ROS Biological Summary](4_plot-ros-biological-summary.md) | `4_ros_biological_summary.pdf`, `4_plot_data.csv` |
 
 For executed analyses, save only CSV and PDF results in the requested output folder, unless the user requests additional artifacts. Preserve earlier results. Temporary code and inspection previews may be used without adding scripts, PNGs, RDS files, or text logs to that result folder.
 
@@ -35,12 +35,12 @@ The gp2 starting configuration is:
 
 ## Workflow
 
-1. Use step 1 to establish the canonical repeat files, sample mapping, timing, and replicate structure. Keep explicit `bio_repeat`, `plate_id`, `well`, `genotype`, `elicitor`, and `condition` fields; never recover biological factors by splitting a display label at hyphens.
-2. Use step 2 to calculate well totals and biological-repeat responses. Carry `metric`, `window_start_min`, `window_end_min`, processing, and replicate-structure status into the response tables. Require a common acquisition grid for discrete sums.
-3. Use step 3 only on confirmed biological-repeat responses. Default to `response_e3 ~ bio_repeat + genotype * elicitor`, with all predictors categorical. Use `stats` for ANOVA and `emmeans` for one Tukey-adjusted family of six comparisons among the four genotype-elicitor combinations.
-4. Use step 4 to draw biological means plus/minus SE and all biological-repeat points with `ggplot2` and `ggpubr`. Add model-derived ANOVA results and selected Tukey-adjusted comparisons; do not run a second, inconsistent test in a plotting layer.
-5. Verify the data contracts between stages. `biological_responses.csv` contains one `response_e3` per biological repeat and condition; `biological_summary.csv` contains `n_bio`, `mean_e3`, `sd_e3`, and `se_e3` per condition. Model results and figure labels must use those same responses, factors, window, and units.
-6. Reconcile expected gp2 counts before claiming completion: 5,904 full imported observations, 4,464 observations in the common window, 144 well totals, 12 biological responses, four condition summaries, and biological n = 3 per condition when no values are missing or excluded. If counts differ, investigate and report the cause rather than forcing the expected result.
+### 1_ Use step 1 to establish the canonical repeat files, sample mapping, timing, and replicate structure. Keep explicit `bio_repeat`, `plate_id`, `well`, `genotype`, `elicitor`, and `condition` fields; never recover biological factors by splitting a display label at hyphens.
+### 2_ Use step 2 to calculate well totals and biological-repeat responses. Carry `metric`, `window_start_min`, `window_end_min`, processing, and replicate-structure status into the response tables. Require a common acquisition grid for discrete sums.
+### 3_ Use step 3 only on confirmed biological-repeat responses. Default to `response_e3 ~ bio_repeat + genotype * elicitor`, with all predictors categorical. Use `stats` for ANOVA and `emmeans` for one Tukey-adjusted family of six comparisons among the four genotype-elicitor combinations.
+### 4_ Use step 4 to draw biological means plus/minus SE and all biological-repeat points with `ggplot2` and `ggpubr`. Add model-derived ANOVA results and selected Tukey-adjusted comparisons; do not run a second, inconsistent test in a plotting layer.
+### 5_ Verify the data contracts between stages. `2_biological_responses.csv` contains one `response_e3` per biological repeat and condition; `2_biological_summary.csv` contains `n_bio`, `mean_e3`, `sd_e3`, and `se_e3` per condition. Model results and figure labels must use those same responses, factors, window, and units.
+### 6_ Reconcile expected gp2 counts before claiming completion: 5,904 full imported observations, 4,464 observations in the common window, 144 well totals, 12 biological responses, four condition summaries, and biological n = 3 per condition when no values are missing or excluded. If counts differ, investigate and report the cause rather than forcing the expected result.
 
 ## Final response
 
