@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1200" viewBox="0 0 1440 1200" role="img" aria-labelledby="title description">
+  <title id="title">ROS analysis skill-pack workflows</title>
+  <desc id="description">Plate data and treatment information feed two workflows. The time-course pack imports measurements, summarizes mean and standard error at each time point, and plots treatment curves. The biological-repeat pack combines R1 through R3 over a shared time window, sums RLU per well and averages within repeats, performs blocked ANOVA and Tukey comparisons, and plots biological means with repeat points and statistical annotations. Intermediate results are saved as CSV files and figures as PDFs.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#253858" flood-opacity="0.08"/>
+    </filter>
+    <marker id="blue-arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="green-arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#16834a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .pack-title { font-size: 25px; font-weight: 700; letter-spacing: 0.6px; }
+      .pack-subtitle { font-size: 19px; }
+      .step-title { font-size: 25px; font-weight: 700; }
+      .step-copy { font-size: 23px; }
+      .step-number { font-size: 22px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
+      .connector { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1200" fill="#ffffff"/>
+
+  <!-- Shared input -->
+  <g id="plate-data" filter="url(#shadow)">
+    <rect x="430" y="35" width="580" height="114" rx="28" fill="#253858"/>
+    <text x="720" y="80" text-anchor="middle" fill="#ffffff" font-size="27" font-weight="700">PLATE DATA</text>
+    <text x="720" y="116" text-anchor="middle" fill="#e5edf8" font-size="23">RLU measurements + treatment information</text>
+  </g>
+
+  <!-- Separate paths keep the two analysis packs visually distinct. -->
+  <path class="connector" d="M 704 149 V 167 C 704 197 682 202 649 202 H 418 C 389 202 372 216 372 239" stroke="#0284c7" marker-end="url(#blue-arrow)"/>
+  <path class="connector" d="M 736 149 V 167 C 736 197 758 202 791 202 H 1022 C 1051 202 1068 216 1068 239" stroke="#16834a" marker-end="url(#green-arrow)"/>
+
+  <!-- Time-course pack -->
+  <g id="time-course-pack">
+    <rect x="48" y="245" width="648" height="860" rx="26" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2"/>
+    <path d="M 74 245 H 670 Q 696 245 696 271 V 333 H 48 V 271 Q 48 245 74 245 Z" fill="#0369a1"/>
+    <text class="pack-title" x="80" y="283" fill="#ffffff">TIME-COURSE SKILL PACK</text>
+    <text class="pack-subtitle" x="80" y="313" fill="#e0f2fe">Follow the response over time</text>
+
+    <g id="time-import">
+      <rect x="80" y="360" width="584" height="130" rx="18" fill="#e0f2fe" stroke="#38a0ce" stroke-width="1.5"/>
+      <circle cx="122" cy="405" r="24" fill="#0284c7"/>
+      <text class="step-number" x="122" y="413">1</text>
+      <text class="step-title" x="162" y="411" fill="#0c3554">IMPORT</text>
+      <text class="step-copy" x="112" y="456" fill="#0c3554">Organize wells, treatments and time</text>
+    </g>
+
+    <path class="connector" d="M 372 502 C 372 543 408 545 408 568 C 408 598 372 600 372 628" stroke="#0284c7" marker-end="url(#blue-arrow)"/>
+
+    <g id="time-summarize">
+      <rect x="80" y="640" width="584" height="140" rx="18" fill="#e0f2fe" stroke="#38a0ce" stroke-width="1.5"/>
+      <circle cx="122" cy="685" r="24" fill="#0284c7"/>
+      <text class="step-number" x="122" y="693">2</text>
+      <text class="step-title" x="162" y="691" fill="#0c3554">SUMMARIZE</text>
+      <text class="step-copy" x="112" y="739" fill="#0c3554">Calculate mean ± SE at each time point</text>
+    </g>
+
+    <path class="connector" d="M 372 792 C 372 840 408 840 408 864 C 408 904 372 904 372 932" stroke="#0284c7" marker-end="url(#blue-arrow)"/>
+
+    <g id="time-plot" filter="url(#shadow)">
+      <rect x="80" y="944" width="584" height="130" rx="18" fill="#0369a1"/>
+      <circle cx="122" cy="985" r="24" fill="#e0f2fe"/>
+      <text x="122" y="993" text-anchor="middle" font-size="22" font-weight="700" fill="#075985">3</text>
+      <text class="step-title" x="162" y="991" fill="#ffffff">PLOT</text>
+      <text class="step-copy" x="112" y="1026" fill="#ffffff">Colored treatment curves</text>
+      <text x="112" y="1056" font-size="21" fill="#e0f2fe">Time × RLU → PDF</text>
+    </g>
+  </g>
+
+  <!-- Biological-repeat pack -->
+  <g id="biological-repeat-pack">
+    <rect x="744" y="245" width="648" height="860" rx="26" fill="#f0fdf4" stroke="#86dba5" stroke-width="2"/>
+    <path d="M 770 245 H 1366 Q 1392 245 1392 271 V 333 H 744 V 271 Q 744 245 770 245 Z" fill="#15803d"/>
+    <text class="pack-title" x="776" y="283" fill="#ffffff">BIOLOGICAL-REPEAT SKILL PACK</text>
+    <text class="pack-subtitle" x="776" y="313" fill="#dcfce7">Compare responses across independent repeats</text>
+
+    <g id="repeat-extract">
+      <rect x="776" y="360" width="584" height="130" rx="18" fill="#dcfce7" stroke="#52ae77" stroke-width="1.5"/>
+      <circle cx="818" cy="405" r="24" fill="#16834a"/>
+      <text class="step-number" x="818" y="413">1</text>
+      <text class="step-title" x="858" y="411" fill="#15432d">EXTRACT</text>
+      <text class="step-copy" x="808" y="456" fill="#15432d">Combine R1–R3; select a shared time window</text>
+    </g>
+
+    <path class="connector" d="M 1068 500 C 1068 515 1090 516 1090 526 C 1090 536 1068 536 1068 540" stroke="#16834a" marker-end="url(#green-arrow)"/>
+
+    <g id="repeat-quantify">
+      <rect x="776" y="552" width="584" height="150" rx="18" fill="#dcfce7" stroke="#52ae77" stroke-width="1.5"/>
+      <circle cx="818" cy="595" r="24" fill="#16834a"/>
+      <text class="step-number" x="818" y="603">2</text>
+      <text class="step-title" x="858" y="601" fill="#15432d">QUANTIFY</text>
+      <text class="step-copy" x="808" y="645" fill="#15432d">Sum RLU per well; average within repeats</text>
+      <text class="step-copy" x="808" y="678" fill="#15432d">Calculate biological mean ± SE</text>
+    </g>
+
+    <path class="connector" d="M 1068 712 C 1068 727 1090 728 1090 738 C 1090 748 1068 748 1068 752" stroke="#16834a" marker-end="url(#green-arrow)"/>
+
+    <g id="repeat-test">
+      <rect x="776" y="764" width="584" height="114" rx="18" fill="#dcfce7" stroke="#52ae77" stroke-width="1.5"/>
+      <circle cx="818" cy="803" r="24" fill="#16834a"/>
+      <text class="step-number" x="818" y="811">3</text>
+      <text class="step-title" x="858" y="809" fill="#15432d">TEST</text>
+      <text class="step-copy" x="808" y="852" fill="#15432d">Blocked ANOVA + Tukey comparisons</text>
+    </g>
+
+    <path class="connector" d="M 1068 888 C 1068 903 1090 904 1090 916 C 1090 926 1068 926 1068 932" stroke="#16834a" marker-end="url(#green-arrow)"/>
+
+    <g id="repeat-plot" filter="url(#shadow)">
+      <rect x="776" y="944" width="584" height="130" rx="18" fill="#15803d"/>
+      <circle cx="818" cy="985" r="24" fill="#dcfce7"/>
+      <text x="818" y="993" text-anchor="middle" font-size="22" font-weight="700" fill="#166534">4</text>
+      <text class="step-title" x="858" y="991" fill="#ffffff">PLOT</text>
+      <text class="step-copy" x="808" y="1026" fill="#ffffff">Bars + biological-repeat points</text>
+      <text x="808" y="1056" font-size="21" fill="#dcfce7">Statistical annotations → PDF</text>
+    </g>
+  </g>
+
+  <text x="720" y="1162" text-anchor="middle" font-size="22" fill="#475569">Intermediate data and statistics → CSV    •    Publication-ready figures → PDF</text>
+</svg>
